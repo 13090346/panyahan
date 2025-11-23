@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>闺闺，喵喵喵 | 美照与回忆</title>
+    <link rel="stylesheet" href="/panyahanhttps://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #ff7bac;
+            --secondary-color: #a5d8ff;
+            --accent-color: #ffd166;
+            --light-color: #fff5f7;
+            --dark-color: #333;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), 
+                        url('微信图片_20251123192943_158_7.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+        }
+        
+        .cta-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .cta-button:hover {
+            background-color: #ff5a94;
+            transform: translateY(-5px);
+        }
+        
+        /* 小猫装饰元素 */
+        .cat-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+            z-index: 1;
+        }
+        
+        .cat-1 {
+            top: 20%;
+            left: 10%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,15 C65,15 75,25 75,40 C75,55 65,65 50,65 C35,65 25,55 25,40 C25,25 35,15 50,15 Z" fill="%23ff9ec0"/><circle cx="40" cy="35" r="5" fill="white"/><circle cx="60" cy="35" r="5" fill="white"/><path d="M50,50 Q55,55 50,60 Q45,55 50,50" fill="white"/><path d="M30,70 Q50,85 70,70" stroke="%23ff9ec0" stroke-width="3" fill="none"/></svg>');
+        }
+        
+        .cat-2 {
+            bottom: 20%;
+            right: 10%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,20 C65,20 75,30 75,45 C75,60 65,70 50,70 C35,70 25,60 25,45 C25,30 35,20 50,20 Z" fill="%23a5d8ff"/><circle cx="40" cy="40" r="5" fill="white"/><circle cx="60" cy="40" r="5" fill="white"/><path d="M50,55 Q55,60 50,65 Q45,60 50,55" fill="white"/><path d="M30,75 Q50,90 70,75" stroke="%23a5d8ff" stroke-width="3" fill="none"/></svg>');
+        }
+        
+        /* 分区标题 */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0;
+            color: var(--primary-color);
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            padding: 0 1rem;
+            background-color: var(--light-color);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section-title::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--primary-color), transparent);
+            z-index: 1;
+        }
+        
+        /* 照片分区 */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .photo-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .photo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .photo-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .photo-card:hover .photo-img {
+            transform: scale(1.05);
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .photo-info {
+            padding: 1.5rem;
+        }
+        
+        .photo-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .photo-date {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .photo-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tag {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* 时间线样式 */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            top: 20px;
+            background-color: white;
+            transform: rotate(45deg);
+            box-shadow: 2px -2px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            left: -10px;
+            top: 20px;
+            background-color: white;
+            transform: rotate(45deg);
+            box-shadow: -2px 2px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .friendship-quote {
+            font-style: italic;
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-5px);
+            background-color: var(--secondary-color);
+        }
+        
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .photo-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -10px;
+                right: auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .photo-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .navbar {
+                padding: 1rem;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-heart"></i>
+            <span>友谊时光</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home" class="nav-link active">首页</a>
+            <a href="#beauty" class="nav-link">美照专区</a>
+            <a href="#together" class="nav-link">相处时光</a>
+            <a href="#memories" class="nav-link">珍贵回忆</a>
+        </div>
+    </nav>
+    
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="cat-decoration cat-1"></div>
+        <div class="cat-decoration cat-2"></div>
+        <h1>我们的友谊时光</h1>
+        <p>记录我们最美的瞬间与最珍贵的回忆</p>
+        <button class="cta-button">探索更多 <i class="fas fa-arrow-down"></i></button>
+    </section>
+    
+    <!-- 美照专区 -->
+    <section class="section" id="beauty">
+        <div class="section-title">
+            <h2>美照专区</h2>
+        </div>
+        
+        <div class="photo-gallery">
+            <!-- 照片卡片 1 -->
+            <div class="photo-card animate">
+                <img src="微信图片_20251123192742_154_7.jpg" class="photo-img" alt="冬日青苹果">
+                <div class="photo-info">
+                    <h3 class="photo-title">冬日青苹果</h3>
+                    <div class="photo-date">2025</div>
+                    <div class="photo-tags">
+                        <span class="tag">自然光</span>
+                        <span class="tag">户外</span>
+                        <span class="tag">微笑</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 照片卡片 2 -->
+            <div class="photo-card animate delay-1">
+                <img src="微信图片_20251123192800_155_7.jpg" class="photo-img" alt="女神无需多言">
+                <div class="photo-info">
+                    <h3 class="photo-title">女神无需多言</h3>
+                    <div class="photo-date">2023年4月22日</div>
+                    <div class="photo-tags">
+                        <span class="tag">咖啡厅</span>
+                        <span class="tag">休闲</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 照片卡片 3 -->
+            <div class="photo-card animate delay-2">
+                <img src="微信图片_20251123192941_156_7.jpg" class="photo-img" alt="秋日落叶">
+                <div class="photo-info">
+                    <h3 class="photo-title">秋日落叶</h3>
+                    <div class="photo-date">2023年3月10日</div>
+                    <div class="photo-tags">
+                        <span class="tag">花园</span>
+                        <span class="tag">春季</span>
+                        <span class="tag">花朵</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 照片卡片 4 -->
+            <div class="photo-card animate delay-3">
+                <img src="微信图片_20251123192942_157_7.jpg" class="photo-img" alt="氛围感海洋馆">
+                <div class="photo-info">
+                    <h3 class="photo-title">氛围感海洋馆</h3>
+                    <div class="photo-date">2023年2月28日</div>
+                    <div class="photo-tags">
+                        <span class="tag">海滩</span>
+                        <span class="tag">日落</span>
+                        <span class="tag">度假</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 照片卡片 5 -->
+            <div class="photo-card animate">
+               <img src="微信图片_20251123192943_158_7.jpg" class="photo-img" alt="小美女">
+                <div class="photo-info">
+                    <h3 class="photo-title">小美女</h3>
+                    <div class="photo-date">2023年1月15日</div>
+                    <div class="photo-tags">
+                        <span class="tag">城市</span>
+                        <span class="tag">夜景</span>
+                        <span class="tag">灯光</span>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    
+    <!-- 相处时光 -->
+    <section class="section" id="together">
+        <div class="section-title">
+            <h2>相处时光</h2>
+        </div>
+        
+        <div class="photo-gallery">
+            <!-- 照片卡片 1 -->
+            <div class="photo-card animate">
+                <img src="微信图片_20251123194919_159_7.jpg" class="photo-img" alt="一起旅行">
+                <div class="photo-info">
+                    <h3 class="photo-title">一起旅行</h3>
+                    <div class="photo-date">2023年6月10日</div>
+                    <div class="photo-tags">
+                        <span class="tag">旅行</span>
+                        <span class="tag">冒险</span>
+                        <span class="tag">风景</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 照片卡片 2 -->
+            <div class="photo-card animate delay-1">
+                <img src="微信图片_20251123194920_160_7.jpg" class="photo-img" alt="">一起玩剧本杀
+                <div class="photo-info">
+                    <h3 class="photo-title">剧本杀</h3>
+                    <div class="photo-date">2023年5月20日</div>
+                    <div class="photo-tags">
+                        <span class="tag">生日</span>
+                        <span class="tag">庆祝</span>
+                        <span class="tag">蛋糕</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 照片卡片 3 -->
+            <div class="photo-card animate delay-2">
+                <img src="微信图片_20251123194921_162_7.jpg" class="photo-img" alt="一起吃吃吃">
+                <div class="photo-info">
+                    <h3 class="photo-title">一起吃吃吃</h3>
+                    <div class="photo-date">2023年4月5日</div>
+                    <div class="photo-tags">
+                        <span class="tag">购物</span>
+                        <span class="tag">时尚</span>
+                        <span class="tag">休闲</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 照片卡片 4 -->
+            <div class="photo-card animate delay-3">
+                <img src="微信图片_20251123194922_163_7.jpg" class="photo-img" alt="一起唱K">
+                <div class="photo-info">
+                    <h3 class="photo-title">一起唱K</h3>
+                    <div class="photo-date">2023年3月25日</div>c
+                    <div class="photo-tags">
+                        <span class="tag">户外</span>
+                        <span class="tag">野餐</span>
+                        <span class="tag">美食</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 珍贵回忆时间线 -->
+    <section class="section" id="memories">
+        <div class="section-title">
+            <h2>珍贵回忆</h2>
+        </div>
+        
+        <div class="timeline">
+            <!-- 时间线项目 1 -->
+            <div class="timeline-item animate">
+                <div class="timeline-content">
+                    <div class="timeline-date">2023年6月</div>
+                    <h3>第一次一起旅行</h3>
+                    <p>我们去了海边，度过了难忘的三天。阳光、沙滩和海风，还有我们无尽的笑声。</p>
+                </div>
+            </div>
+            
+            <!-- 时间线项目 2 -->
+            <div class="timeline-item animate delay-1">
+                <div class="timeline-content">
+                    <div class="timeline-date">2023年4月</div>
+                    <h3>打羽毛球</h3>
+                    <p>两个人就这样一直被驱赶</p>
+                </div>
+            </div>
+            
+            <!-- 时间线项目 3 -->
+            <div class="timeline-item animate delay-2">
+                <div class="timeline-content">
+                    <div class="timeline-date">2023年2月</div>
+                    <h3>夏日暖心时刻</h3>
+                    <p>一起吃吃吃吃吃</p>
+                </div>
+            </div>
+            
+            <!-- 时间线项目 4 -->
+            <div class="timeline-item animate delay-3">
+                <div class="timeline-content">
+                    <div class="timeline-date">2022年12月</div>
+                    <h3></h3>
+                    <p>我们一起打和平精英。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <p class="friendship-quote">"潘雅涵，老铁你看见没，今晚上号么"</p>
+            
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-weixin"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-weibo"></i></a>
+                <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+            </div>
+            
+            <p>© 2025 我们的友谊时光 | 设计充满爱与回忆</p>
+        </div>
+    </footer>
+    
+    <!-- 模态框 -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+    
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '0.5rem 2rem';
+                navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.padding = '1rem 2rem';
+                navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+        
+        // 导航链接激活状态
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // 滚动到分区
+        document.querySelector('.cta-button').addEventListener('click', function() {
+            document.querySelector('#beauty').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // 动画效果
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.photo-card, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // 模态框功能
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeModal = document.querySelector('.close-modal');
+        
+        document.querySelectorAll('.photo-placeholder').forEach(placeholder => {
+            placeholder.addEventListener('click', function() {
+                modal.style.display = 'flex';
+                modalImg.src = this.style.backgroundImage.slice(5, -2) || 'https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1349&q=80';
+            });
+        });
+        
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
